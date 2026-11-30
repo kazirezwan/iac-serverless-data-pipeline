@@ -1,0 +1,15 @@
+[project]
+name = "iac-serverless-data-pipeline"
+version = "1.0.0"
+description = "OpenTofu/Terraform serverless data pipeline on AWS (S3, Lambda, DynamoDB, SQS, EventBridge), tested on an emulator"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

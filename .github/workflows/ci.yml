@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: opentofu/setup-opentofu@v1
+        with:
+          tofu_version: 1.10.7
+          tofu_wrapper: false
+      - name: Python lint and unit tests (handlers on moto)
+        run: |
+          ruff check pipeline tests scripts
+          pytest -q
+      - name: tofu fmt and validate
+        run: |
+          python scripts/build_lambda.py
+          tofu -chdir=infra fmt -check -recursive
+          tofu -chdir=infra init -input=false -backend=false
+          tofu -chdir=infra validate
+      - name: Security scan (checkov)
+        run: |
+          pip install -q checkov==3.4.12
+          checkov -d infra --framework terraform --quiet --compact
+
+  deploy-on-emulator:
+    needs: static
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: opentofu/setup-opentofu@v1
+        with:
+          tofu_version: 1.10.7
+          tofu_wrapper: false
+      - name: tofu apply on moto -> run pipeline -> drift check -> destroy
+        run: python scripts/e2e_moto.py
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: e2e-moto
+          path: results/e2e_moto.json

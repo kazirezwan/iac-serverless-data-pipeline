@@ -1,0 +1,12 @@
+{
+ "summary": {
+  "passed": 81,
+  "failed": 0,
+  "skipped": 17,
+  "parsing_errors": 0,
+  "resource_count": 24,
+  "checkov_version": "3.4.12"
+ },
+ "failed": [],
+ "skips": "each skip is documented with a reason in a #checkov:skip comment in infra/*.tf"
+}

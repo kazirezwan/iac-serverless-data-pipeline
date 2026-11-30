@@ -1,0 +1,48 @@
+{
+  "full_plan": "Plan: 30 to add, 0 to change, 0 to destroy.",
+  "apply_seconds": 64.6,
+  "apply": "Apply complete! Resources: 27 added, 0 changed, 0 destroyed.",
+  "resources_managed": 27,
+  "deployed_ingest_env_matches": true,
+  "s3_trigger_configured": true,
+  "data": {
+    "records_sent": 6000,
+    "expected": {
+      "valid": 5884,
+      "invalid": 116
+    },
+    "got": {
+      "valid": 5884,
+      "invalid": 116,
+      "skipped_duplicates": 0
+    },
+    "redelivered_event": {
+      "objects": 0,
+      "skipped_duplicates": 1,
+      "valid": 0,
+      "invalid": 0
+    },
+    "summary_orders": 5884,
+    "quarantine_files": 3,
+    "quarantine_reasons": {
+      "invalid JSON": 34,
+      "unknown currency XYZ": 22,
+      "timestamp without timezone": 32,
+      "amount must be > 0": 28
+    },
+    "counts_match": true
+  },
+  "drift": {
+    "changed_attributes": [
+      "aws_lambda_function.ingest.dead_letter_config",
+      "aws_lambda_function.summary.dead_letter_config"
+    ],
+    "known_emulator_gaps": [
+      "aws_lambda_function.ingest.dead_letter_config",
+      "aws_lambda_function.summary.dead_letter_config"
+    ],
+    "unexpected": []
+  },
+  "destroy": "Destroy complete! Resources: 27 destroyed.",
+  "destroy_seconds": 20.4
+}
